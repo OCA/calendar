@@ -4,6 +4,7 @@
 from random import random
 
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 
 class ResourceBookingType(models.Model):
@@ -100,6 +101,22 @@ class ResourceBookingType(models.Model):
             "and in calendar views for scheduling."
         ),
     )
+    booking_mode = fields.Selection(
+        selection=[
+            ("combination", "By combination"),
+            ("resource", "By resources"),
+        ],
+        string="Booking mode",
+        required=True,
+        default="combination",
+    )
+    has_bookings_with_meeting = fields.Boolean(
+        compute="_compute_has_bookings_with_meeting", compute_sudo=True
+    )
+    resource_ids = fields.Many2many(
+        comodel_name="resource.resource",
+        string="Available resources",
+    )
 
     @api.model
     def _default_resource_calendar(self):
@@ -115,10 +132,37 @@ class ResourceBookingType(models.Model):
         for booking_type in self:
             booking_type.booking_count = booking_data.get(booking_type, 0)
 
-    @api.constrains("booking_ids", "resource_calendar_id", "combination_rel_ids")
+    @api.depends("booking_ids.meeting_id")
+    def _compute_has_bookings_with_meeting(self):
+        for booking_type in self:
+            booking_type.has_bookings_with_meeting = bool(
+                booking_type.booking_ids.meeting_id
+            )
+
+    def write(self, vals):
+        if "booking_mode" in vals and self.filtered(
+            lambda booking_type: booking_type.booking_mode != vals["booking_mode"]
+            and booking_type.has_bookings_with_meeting
+        ):
+            raise ValidationError(
+                self.env._(
+                    "You cannot change the booking mode while the type has "
+                    "bookings with a meeting."
+                )
+            )
+        return super().write(vals)
+
+    @api.constrains(
+        "booking_ids",
+        "resource_calendar_id",
+        "combination_rel_ids",
+        "booking_mode",
+        "resource_ids",
+    )
     def _check_bookings_scheduling(self):
         """Scheduled bookings must have no conflicts."""
         bookings = self.mapped("booking_ids")
+        bookings._check_selected_resources()
         return bookings._check_scheduling()
 
     def _get_combinations_priorized(self):

@@ -55,7 +55,16 @@
                             />
                             <field name="requester_advice" />
                         </group>
+                        <group>
+                            <field name="has_bookings_with_meeting" invisible="1" />
+                            <field
+                                name="booking_mode"
+                                widget="radio"
+                                readonly="has_bookings_with_meeting"
+                            />
+                        </group>
                         <group
+                            invisible="booking_mode != 'combination'"
                             string="Resource combinations"
                             name="combinations"
                             colspan="2"
@@ -67,6 +76,13 @@
                                     <field name="combination_id" />
                                 </list>
                             </field>
+                        </group>
+                        <group
+                            string="Resources"
+                            name="resources"
+                            invisible="booking_mode != 'resource'"
+                        >
+                            <field name="resource_ids" />
                         </group>
                     </group>
                 </sheet>

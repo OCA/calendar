@@ -54,7 +54,8 @@ class ResourceBooking(models.Model):
     _description = "Resource Booking"
     _order = "start DESC"
     _combination_required_if_event = models.Constraint(
-        "CHECK(meeting_id IS NULL OR combination_id IS NOT NULL)",
+        "CHECK(meeting_id IS NULL OR booking_mode "
+        "!= 'combination' OR combination_id IS NOT NULL)",
         "Missing resource booking combination.",
     )
     _unique_meeting_id = models.Constraint(
@@ -192,6 +193,47 @@ class ResourceBooking(models.Model):
     booking_activity_ids = fields.One2many(
         "mail.activity", "booking_id", string="Booking Activities"
     )
+    # The SQL constraint needs the booking mode on the booking table.
+    booking_mode = fields.Selection(related="type_id.booking_mode", store=True)
+    available_resource_ids = fields.Many2many(related="type_id.resource_ids")
+    resource_ids = fields.Many2many(
+        comodel_name="resource.resource",
+        string="Resources",
+        domain="[('id', 'in', available_resource_ids)]",
+        compute="_compute_resource_ids",
+        store=True,
+        readonly=False,
+        tracking=True,
+    )
+
+    @api.depends("type_id", "booking_mode")
+    def _compute_resource_ids(self):
+        for booking in self:
+            resources = booking.env["resource.resource"]
+            if booking.booking_mode == "resource":
+                resources = booking.resource_ids & booking.type_id.resource_ids
+            booking.resource_ids = resources
+
+    def _get_resources(self):
+        """Return the resources actually selected for these bookings."""
+        return (
+            self.filtered(
+                lambda booking: booking.booking_mode == "resource"
+            ).resource_ids
+            | self.filtered(
+                lambda booking: booking.booking_mode == "combination"
+            ).combination_id.resource_ids
+        )
+
+    @api.constrains("resource_ids", "type_id")
+    def _check_selected_resources(self):
+        for booking in self.filtered(
+            lambda booking: booking.booking_mode == "resource"
+        ):
+            if booking.resource_ids - booking.type_id.resource_ids:
+                raise ValidationError(
+                    self.env._("Select resources available for the booking type.")
+                )
 
     @api.model
     def _mail_get_partner_fields(self, introspect_fields=False):
@@ -232,12 +274,15 @@ class ResourceBooking(models.Model):
         for one in self.filtered("type_id"):
             one.categ_ids = one.type_id.categ_ids
 
-    @api.depends("start", "type_id", "combination_auto_assign")
+    @api.depends("start", "type_id", "booking_mode", "combination_auto_assign")
     def _compute_combination_id(self):
         """Select best combination candidate when changing booking dates."""
         # Useless without the interval
-        for one in self.filtered(lambda x: x.start and x.combination_auto_assign):
-            one.combination_id = one._get_best_combination()
+        for one in self:
+            if one.booking_mode != "combination":
+                one.combination_id = False
+            elif one.start and one.combination_auto_assign:
+                one.combination_id = one._get_best_combination()
 
     @api.depends("start")
     def _compute_is_overdue(self):
@@ -368,9 +413,11 @@ class ResourceBooking(models.Model):
             record.user_id = record.meeting_id.user_id
 
     def _prepare_meeting_vals(self):
-        resource_partners = self.combination_id.resource_ids.filtered(
-            lambda res: res.resource_type == "user"
-        ).mapped("user_id.partner_id")
+        resource_partners = (
+            self._get_resources()
+            .filtered(lambda res: res.resource_type == "user")
+            .mapped("user_id.partner_id")
+        )
         meeting_vals = dict(
             alarm_ids=[(6, 0, self.type_id.alarm_ids.ids)],
             categ_ids=[(6, 0, self.categ_ids.ids)],
@@ -435,7 +482,9 @@ class ResourceBooking(models.Model):
                 if partner_id:
                     meeting.message_subscribe(partner_ids=[partner_id])
 
-    @api.constrains("combination_id", "meeting_id", "type_id")
+    @api.constrains(
+        "combination_id", "resource_ids", "meeting_id", "type_id", "booking_mode"
+    )
     def _check_scheduling(self):
         """Scheduled bookings must have no conflicts."""
         # Nothing to do if no bookings are scheduled
@@ -444,7 +493,7 @@ class ResourceBooking(models.Model):
             return
         # Ensure all scheduled bookings have booked some resources
         has_rbc = self.with_context(active_test=False).filtered(
-            "combination_id.resource_ids"
+            lambda booking: booking._get_resources()
         )
         missing_rbc = has_meeting - has_rbc
         if missing_rbc:
@@ -599,11 +648,28 @@ class ResourceBooking(models.Model):
         )
         # RBT calendar uses no resources to restrict bookings
         if booking.type_id:
-            result = booking.type_id.resource_calendar_id._work_intervals_batch(
-                start_dt, end_dt
-            )[False]
+            type_calendar = booking.type_id.resource_calendar_id
+            tz = timezone(type_calendar.tz)
+            result = type_calendar._work_intervals_batch(start_dt, end_dt)[False]
         else:
+            tz = None
             result = Intervals([])
+        if booking.booking_mode == "resource":
+            resources = booking.resource_ids
+            if not resources:
+                return Intervals([])
+            for resource_calendar, calendar_resources in resources.grouped(
+                "calendar_id"
+            ).items():
+                intervals = resource_calendar._work_intervals_batch(
+                    start_dt, end_dt, resources=calendar_resources
+                )
+                for resource in calendar_resources:
+                    result &= Intervals(
+                        (start.astimezone(tz), stop.astimezone(tz), attendance)
+                        for start, stop, attendance in intervals[resource.id]
+                    )
+            return result
         # Restrict with the chosen combination, or to at least one of the
         # available ones
         combinations = (
@@ -611,7 +677,6 @@ class ResourceBooking(models.Model):
             or booking.combination_id
             or booking.mapped("type_id.combination_rel_ids.combination_id")
         ).with_context(analyzing_booking=booking_id)
-        tz = timezone(self.type_id.resource_calendar_id.tz)
         result &= combinations._get_intervals(start_dt, end_dt, tz)
         return result
 
@@ -644,6 +709,18 @@ class ResourceBooking(models.Model):
         self.booking_activity_ids.unlink()
         return super().unlink()
 
+    def _message_auto_subscribe(self, updated_values, followers_existing_policy="skip"):
+        if "resource_ids" in updated_values and len(self) > 1:
+            # The same commands can leave different resources on each booking.
+            for booking in self:
+                booking._message_auto_subscribe(
+                    updated_values, followers_existing_policy=followers_existing_policy
+                )
+            return True
+        return super()._message_auto_subscribe(
+            updated_values, followers_existing_policy=followers_existing_policy
+        )
+
     def _message_auto_subscribe_followers(self, updated_values, default_subtype_ids):
         """Auto-subscribe and notify resource partners."""
         result = super()._message_auto_subscribe_followers(
@@ -654,9 +731,14 @@ class ResourceBooking(models.Model):
             .sudo()
             .browse(updated_values.get("combination_id"))
         )
-        resource_partners = combination.mapped(
-            "resource_ids.user_id.partner_id"
-        ).filtered("active")
+        resources = combination.resource_ids
+        if "resource_ids" in updated_values:
+            resources |= (
+                self.sudo()
+                .filtered(lambda booking: booking.booking_mode == "resource")
+                .resource_ids
+            )
+        resource_partners = resources.user_id.partner_id.filtered("active")
         for partner in resource_partners:
             result.append(
                 (
@@ -712,8 +794,8 @@ class ResourceBooking(models.Model):
             if not booking.meeting_id:
                 continue
             # Make sure requesters and user resources are meeting attendees
-            booking.meeting_id.partner_ids |= booking.partner_ids | booking.mapped(
-                "combination_id.resource_ids.user_id.partner_id"
+            booking.meeting_id.partner_ids |= (
+                booking.partner_ids | booking._get_resources().user_id.partner_id
             )
             # Find meeting attendees that should be confirmed
             partners_to_confirm = confirm_always | booking.partner_ids
