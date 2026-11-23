@@ -1232,3 +1232,113 @@ class BackendCaseCustom(BackendCaseBase):
         self.assertIn(user_0.partner_id, user_0_message.notified_partner_ids)
         user_1_message = messages.filtered(lambda x: user_1.partner_id in x.partner_ids)
         self.assertIn(user_1.partner_id, user_1_message.notified_partner_ids)
+
+
+@freeze_time("2021-02-26 09:00:00")
+class BackendCaseResources(BackendCaseBase):
+    @classmethod
+    def setUpClass(self):
+        super().setUpClass()
+        self.rbt.write(
+            {
+                "booking_mode": "resource",
+                "resource_ids": [Command.set((self.r_materials | self.r_users).ids)],
+            }
+        )
+
+    def _create_resource_booking(self, resources, **values):
+        return self.env["resource.booking"].create(
+            {
+                "type_id": self.rbt.id,
+                "partner_ids": [Command.set(self.partner.ids)],
+                "resource_ids": [Command.set(resources.ids)],
+                "start": "2021-03-01 09:00:00",
+                **values,
+            }
+        )
+
+    def test_selected_resources(self):
+        resources = self.r_materials[0] | self.r_users[0]
+        booking = self._create_resource_booking(resources)
+        self.assertFalse(booking.combination_id)
+        self.assertEqual(booking._get_resources(), resources)
+        self.assertIn(
+            self.r_users[0].user_id.partner_id, booking.meeting_id.partner_ids
+        )
+        booking.action_confirm()
+        self.assertEqual(booking.state, "confirmed")
+
+    def test_slots_use_booking_type_timezone(self):
+        resource = self.r_materials[2]
+        resource.write({"calendar_id": resource.calendar_id.copy().id})
+        resource.calendar_id.tz = "Pacific/Auckland"
+        resource.tz = "Pacific/Auckland"
+        self.rbt.resource_calendar_id = self.r_calendars[3]
+        booking = self._create_resource_booking(resource, start=False)
+        slots = booking._get_available_slots(
+            utc.localize(datetime(2021, 2, 28, 0)),
+            utc.localize(datetime(2021, 3, 1, 0)),
+        )
+        slot = slots[date(2021, 2, 28)][0]
+        self.assertEqual((slot.hour, slot.utcoffset().total_seconds()), (19, 0))
+
+    def test_resource_assignment_subscribes_only_to_its_booking(self):
+        first = self._create_resource_booking(self.r_users[0], start=False)
+        second = self._create_resource_booking(self.r_users[1], start=False)
+        (first | second).with_context(tracking_disable=False).write(
+            {"resource_ids": [Command.link(self.r_users[2].id)]}
+        )
+        for booking, original, other in (
+            (first, self.r_users[0], self.r_users[1]),
+            (second, self.r_users[1], self.r_users[0]),
+        ):
+            self.assertIn(original.user_id.partner_id, booking.message_partner_ids)
+            self.assertIn(
+                self.r_users[2].user_id.partner_id, booking.message_partner_ids
+            )
+            self.assertNotIn(other.user_id.partner_id, booking.message_partner_ids)
+
+    def test_mode_change_is_blocked_while_booking_has_meeting(self):
+        self._create_resource_booking(self.r_materials[0])
+        with self.assertRaisesRegex(ValidationError, "cannot change the booking mode"):
+            self.rbt.booking_mode = "combination"
+        self.assertEqual(self.rbt.booking_mode, "resource")
+
+    def test_changing_pending_booking_type_clears_incompatible_resources(self):
+        booking = self._create_resource_booking(self.r_materials[0], start=False)
+        combination_type = self.rbt.copy({"booking_mode": "combination"})
+        booking.type_id = combination_type
+        self.assertFalse(booking.resource_ids)
+        booking.type_id = self.rbt
+        self.assertFalse(booking.resource_ids)
+
+    def test_resource_conflict(self):
+        self._create_resource_booking(self.r_materials[0])
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._create_resource_booking(self.r_materials[0])
+        # Other resources remain available in the same time slot.
+        self._create_resource_booking(self.r_materials[2])
+
+    def test_resource_calendar(self):
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._create_resource_booking(self.r_materials[1])
+
+    def test_resources_required(self):
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._create_resource_booking(self.env["resource.resource"])
+
+    def test_resources_domain(self):
+        self.rbt.resource_ids = self.r_materials[0]
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._create_resource_booking(self.r_materials[2])
+
+    def test_mixed_modes_conflict(self):
+        combination_type = self.rbt.copy({"booking_mode": "combination"})
+        self._create_resource_booking(self.r_materials[0])
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            self._create_resource_booking(
+                self.env["resource.resource"],
+                type_id=combination_type.id,
+                combination_id=self.rbcs[0].id,
+                combination_auto_assign=False,
+            )

@@ -10,8 +10,13 @@
             You have been assigned to the
             <t t-out="model_description or 'document'" />
             <t t-out="object.display_name" />
-            because you belong to the chosen resource combination:
-            <t t-out="object.combination_id.display_name" />.
+            <t t-if="object.booking_mode == 'resource'">
+                because you were selected as a resource.
+            </t>
+            <t t-else="">
+                because you belong to the chosen resource combination:
+                <t t-out="object.combination_id.display_name" />.
+            </t>
         </p>
         <p style="margin-top: 24px; margin-bottom: 16px;">
             <a

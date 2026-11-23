@@ -26,10 +26,10 @@ To configure one booking type:
 7.  Under *Meeting defaults*, you will be able to fill some values that
     will be used by default on calendar meetings. These will appear in
     the global calendar when some booking is reserved.
-8.  Choose some *Available resource combinations*. All combinations in
-    the same line must be free to be booked together; otherwise the
-    booking will not be able to be scheduled. You can sort them.
-9.  Pick up one *Combination Assignment*. If you choose *Sorted*, then
-    the order of the combinations you chose will indicate the one that
-    is selected first. Of course, it must be free to be selected.
-10. Save.
+8.  Choose a *Booking mode*.
+    - For *By combination*, add the available combinations and choose a
+      *Combination Assignment*. With *Sorted*, the first free combination
+      in the list is selected. Every resource in that combination must be free.
+    - For *By resources*, add the *Available resources*. The person creating
+      the booking selects the resources for each booking.
+9.  Save. The booking mode is locked while the type has bookings with a meeting.

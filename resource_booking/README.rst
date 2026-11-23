@@ -102,26 +102,30 @@ able to modify overdue bookings:
 
 To configure one booking type:
 
-1.  Go to *Resource Bookings > Types*.
-2.  Create one.
-3.  Give it a *name*.
-4.  Set the *Duration*, to know the time assigned to each calendar slot.
-    It will also be the default duration for each booking, although that
-    can be changed later if necessary.
-5.  Set the *Modifications Deadline*, to forbid non-managers to alter
-    dates of a booking when it's too late.
-6.  Choose one *Availability Calendar*. No bookings will exist outside
-    of it.
-7.  Under *Meeting defaults*, you will be able to fill some values that
-    will be used by default on calendar meetings. These will appear in
-    the global calendar when some booking is reserved.
-8.  Choose some *Available resource combinations*. All combinations in
-    the same line must be free to be booked together; otherwise the
-    booking will not be able to be scheduled. You can sort them.
-9.  Pick up one *Combination Assignment*. If you choose *Sorted*, then
-    the order of the combinations you chose will indicate the one that
-    is selected first. Of course, it must be free to be selected.
-10. Save.
+1. Go to *Resource Bookings > Types*.
+2. Create one.
+3. Give it a *name*.
+4. Set the *Duration*, to know the time assigned to each calendar slot.
+   It will also be the default duration for each booking, although that
+   can be changed later if necessary.
+5. Set the *Modifications Deadline*, to forbid non-managers to alter
+   dates of a booking when it's too late.
+6. Choose one *Availability Calendar*. No bookings will exist outside of
+   it.
+7. Under *Meeting defaults*, you will be able to fill some values that
+   will be used by default on calendar meetings. These will appear in
+   the global calendar when some booking is reserved.
+8. Choose a *Booking mode*.
+
+   - For *By combination*, add the available combinations and choose a
+     *Combination Assignment*. With *Sorted*, the first free combination
+     in the list is selected. Every resource in that combination must be
+     free.
+   - For *By resources*, add the *Available resources*. The person
+     creating the booking selects the resources for each booking.
+
+9. Save. The booking mode is locked while the type has bookings with a
+   meeting.
 
 Usage
 =====
@@ -149,10 +153,11 @@ To book some resources:
 3. Click on *Booking Count*.
 4. Click on a free slot.
 5. Fill the *Requester*, which may or not be yourself.
-6. Uncheck *Auto assign* and pick one *Resources combination*, in case
-   the one assigned automatically isn't the one you want.
+6. In *By resources* mode, select the *Resources* you want to book. In
+   *By combination* mode, uncheck *Auto assign* to pick a specific
+   *Resources combination*.
 
-To invite someone to book a resource combination from the portal:
+To invite someone to schedule a booking from the portal:
 
 1.  Go to *Resource Bookings > Types*.
 2.  Pick the type of booking you want.
@@ -160,10 +165,10 @@ To invite someone to book a resource combination from the portal:
 4.  Click on the list view icon.
 5.  Click on *Create*.
 6.  Fill the *Requester*.
-7.  Uncheck *Auto assign* and pick one *Resources combination*, if you
-    want that the requester is assigned to that combination. Otherwise,
-    leave it empty, and some free combination will be assigned
-    automatically when the requester picks a free slot.
+7.  In *By resources* mode, select the *Resources* before sharing the
+    booking. In *By combination* mode, uncheck *Auto assign* to pick a
+    specific combination. With automatic assignment, a free combination
+    is selected when the requester picks a slot.
 8.  Choose the *duration*, in case it is different from the one
     specified in the resource booking type.
 9.  Click on *Share > Send*.
