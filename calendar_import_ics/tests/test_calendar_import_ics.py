@@ -39,11 +39,10 @@ class TestImportIcs(TransactionCase):
                 **values,
             }
         )
-        wizard.button_import()
-        return wizard
+        return wizard, wizard.button_import()
 
     def test_default_partner(self):
-        wizard = self._import_content(
+        wizard, _result = self._import_content(
             "BEGIN:VCALENDAR\nVERSION:2.0\nEND:VCALENDAR", partner_id=False
         )
         self.assertEqual(wizard.partner_id, self.user.partner_id)
@@ -98,6 +97,7 @@ class TestImportIcs(TransactionCase):
                 "import_start_date": datetime(2004, 10, 10),
                 "import_end_date": datetime(2044, 10, 10),
                 "partner_id": self.partner.id,
+                "do_remove_old_event": True,
             }
         )
         wiz.button_import()
@@ -231,6 +231,37 @@ END:VCALENDAR"""
         )
         self.assertEqual(len(event.recurrence_id.calendar_event_ids), 3)
 
+    def test_recurring_event_can_become_one_off_and_be_shared(self):
+        recurring_content = """BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:recurring-to-one-off@example.com
+SUMMARY:Recurring event
+DTSTART:20240901T100000Z
+DTEND:20240901T110000Z
+RRULE:FREQ=DAILY;COUNT=2
+END:VEVENT
+END:VCALENDAR"""
+        self._import_content(recurring_content)
+        one_off_content = recurring_content.replace("RRULE:FREQ=DAILY;COUNT=2\n", "")
+        self._import_content(one_off_content)
+        event = self.event_model.search(
+            [("event_identifier", "=", "recurring-to-one-off@example.com")]
+        )
+        self.assertFalse(event.recurrency)
+
+        other_partner = self.env["res.partner"].create({"name": "Other partner"})
+        wizard = self.import_wiz.create(
+            {
+                "import_ics_file": base64.b64encode(one_off_content.encode()),
+                "import_ics_filename": "events.ics",
+                "do_remove_old_event": False,
+                "partner_id": other_partner.id,
+            }
+        )
+        wizard.button_import()
+        self.assertEqual(event.partner_ids, self.partner | other_partner)
+
     def test_malformed_file_does_not_import_events(self):
         for content in (
             "not an ICS file",
@@ -252,9 +283,51 @@ DTEND:20240901T110000Z
 RRULE:FREQ=INVALID
 END:VEVENT
 END:VCALENDAR""",
+            """BEGIN:VTODO
+VERSION:2.0
+END:VTODO""",
+            """BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:missing-title@example.com
+DTSTART:20240901T100000Z
+DTEND:20240901T110000Z
+END:VEVENT
+END:VCALENDAR""",
+            """BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:backwards@example.com
+SUMMARY:Backwards event
+DTSTART:20240901T110000Z
+DTEND:20240901T100000Z
+END:VEVENT
+END:VCALENDAR""",
         ):
             with self.subTest(content=content), self.assertRaises(ValidationError):
                 self._import_content(content)
+
+    def test_date_filters_skip_out_of_range_events(self):
+        content = """BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:filtered@example.com
+SUMMARY:Filtered event
+DTSTART:20240901T100000Z
+DTEND:20240901T110000Z
+END:VEVENT
+END:VCALENDAR"""
+        for values in (
+            {"import_start_date": "2024-09-02"},
+            {"import_end_date": "2024-08-31"},
+        ):
+            with self.subTest(values=values):
+                self._import_content(content, **values)
+                self.assertFalse(
+                    self.event_model.search(
+                        [("event_identifier", "=", "filtered@example.com")]
+                    )
+                )
 
     def test_cleanup_keeps_events_shared_with_another_partner(self):
         content = """BEGIN:VCALENDAR
@@ -278,6 +351,64 @@ END:VCALENDAR"""
         )
         self.assertTrue(event.exists())
         self.assertEqual(event.partner_ids, other_partner)
+
+    def test_cleanup_is_opt_in(self):
+        content = """BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:keep@example.com
+SUMMARY:Keep event
+DTSTART:20240901T100000Z
+DTEND:20240901T110000Z
+END:VEVENT
+END:VCALENDAR"""
+        self._import_content(content)
+        event = self.event_model.search([("event_identifier", "=", "keep@example.com")])
+        wizard = self.import_wiz.create(
+            {
+                "import_ics_file": base64.b64encode(b"BEGIN:VCALENDAR\nEND:VCALENDAR"),
+                "import_ics_filename": "events.ics",
+                "partner_id": self.partner.id,
+            }
+        )
+        self.assertFalse(wizard.do_remove_old_event)
+        wizard.button_import()
+        self.assertTrue(event.exists())
+        wizard.write({"do_remove_old_event": True})
+        wizard.button_import()
+        self.assertFalse(event.exists())
+
+    def test_import_skips_unsupported_recurrence_exceptions(self):
+        content = """BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:supported@example.com
+SUMMARY:Supported event
+DTSTART:20240901T100000Z
+DTEND:20240901T110000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:exception@example.com
+RECURRENCE-ID:20240902T100000Z
+SUMMARY:Moved occurrence
+DTSTART:20240902T120000Z
+DTEND:20240902T130000Z
+END:VEVENT
+END:VCALENDAR"""
+        _wizard, result = self._import_content(content)
+        self.assertEqual(result["tag"], "display_notification")
+        self.assertEqual(result["params"]["type"], "warning")
+        self.assertIn("1 event(s)", result["params"]["message"])
+        self.assertTrue(
+            self.event_model.search(
+                [("event_identifier", "=", "supported@example.com")]
+            )
+        )
+        self.assertFalse(
+            self.event_model.search(
+                [("event_identifier", "=", "exception@example.com")]
+            )
+        )
 
     def test_import_wizard_requires_group(self):
         self.user.group_ids = [

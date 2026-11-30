@@ -29,7 +29,7 @@ class CalendarImportIcs(models.TransientModel):
         string="Remove old events?",
         help="If checked, the previously imported events "
         "that are not in this import will be deleted",
-        default=True,
+        default=False,
     )
 
     def button_import(self):
@@ -58,20 +58,47 @@ class CalendarImportIcs(models.TransientModel):
             raise ValidationError(self.env._("Invalid ICS file: %s", exc)) from exc
 
         imported_uids = set()
+        skipped_events = 0
         for component in calendar.contents.get("vevent", []):
+            if self._has_unsupported_recurrence_exception(component):
+                skipped_events += 1
+                uid = self._get_component_uid(component)
+                if uid:
+                    imported_uids.add(uid)
+                continue
             uid = self._import_event(component)
             if uid:
                 imported_uids.add(uid)
         if self.do_remove_old_event:
             self._delete_non_imported_events(imported_uids)
+        if skipped_events:
+            return {
+                "type": "ir.actions.client",
+                "tag": "display_notification",
+                "params": {
+                    "type": "warning",
+                    "message": self.env._(
+                        "%(count)s event(s) with unsupported recurrence exceptions "
+                        "were skipped.",
+                        count=skipped_events,
+                    ),
+                },
+            }
+
+    def _has_unsupported_recurrence_exception(self, component):
+        return bool(
+            {"recurrence-id", "exdate", "rdate", "exrule"} & component.contents.keys()
+        )
+
+    def _get_component_uid(self, component):
+        try:
+            return component.uid.value.strip()
+        except AttributeError:
+            return False
 
     def _import_event(self, component):
-        if {"recurrence-id", "exdate", "rdate", "exrule"} & component.contents.keys():
-            raise ValidationError(
-                self.env._("ICS recurrence exceptions are not supported.")
-            )
         try:
-            uid = component.uid.value.strip()
+            uid = self._get_component_uid(component)
             name = component.summary.value
             start = component.dtstart.value
             end = component.dtend.value

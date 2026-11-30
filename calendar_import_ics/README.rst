@@ -61,12 +61,11 @@ imports events into your own Odoo calendar.
 3. Set **End Import Date** if events must end on or before that date.
    Leave it empty to include later events. Both date filters must be
    empty when the file contains a repeating event.
-4. Review **Remove old events?**. It is selected by default. When
-   selected, the import removes events previously imported for your
-   calendar that are missing from this file within the selected date
-   range. Clear it if the file is only a partial calendar export or if
-   you want to retain earlier imports. Events shared with another person
-   remain on that person's calendar.
+4. Review **Remove old events?**. It is clear by default. Select it only
+   when the file is a complete replacement for your calendar: the import
+   then removes events previously imported for your calendar that are
+   missing from this file within the selected date range. Events shared
+   with another person remain on that person's calendar.
 5. Upload the ``.ics`` file in the file field and select **Import**.
    Odoo creates new events and updates existing events with the same
    UID. Importing the same file again should not create extra events.
@@ -81,11 +80,11 @@ September. A timed event is converted from its ICS time zone to the
 corresponding Odoo time.
 
 If Odoo rejects the file, correct it and upload it again. The wizard
-rejects malformed files, events without required fields, and recurrence
-exceptions such as ``EXDATE`` or ``RECURRENCE-ID``. A rejected import
-does not complete its cleanup step. Date filters for timed events use
-their UTC dates, so events near midnight can fall on a different date
-from the local calendar view.
+rejects malformed files and events without required fields. It skips
+events with unsupported recurrence exceptions such as ``EXDATE`` or
+``RECURRENCE-ID``, shows a warning, and continues importing supported
+events. Date filters for timed events use their UTC dates, so events
+near midnight can fall on a different date from the local calendar view.
 
 Bug Tracker
 ===========
