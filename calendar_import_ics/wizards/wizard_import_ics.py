@@ -26,7 +26,7 @@ class CalendarImportIcs(models.TransientModel):
     import_end_date = fields.Date("End Import Date")
     partner_id = fields.Many2one("res.partner", string="Partner")
     do_remove_old_event = fields.Boolean(
-        string="Remove old events?",
+        string="Remove previously imported events?",
         help="If checked, the previously imported events "
         "that are not in this import will be deleted",
         default=False,

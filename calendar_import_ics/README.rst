@@ -61,11 +61,12 @@ imports events into your own Odoo calendar.
 3. Set **End Import Date** if events must end on or before that date.
    Leave it empty to include later events. Both date filters must be
    empty when the file contains a repeating event.
-4. Review **Remove old events?**. It is clear by default. Select it only
-   when the file is a complete replacement for your calendar: the import
-   then removes events previously imported for your calendar that are
-   missing from this file within the selected date range. Events shared
-   with another person remain on that person's calendar.
+4. Review **Remove previously imported events?**. It is clear by
+   default. Select it only when the file is a complete replacement for
+   your calendar: the import then removes events previously imported for
+   your calendar that are missing from this file within the selected
+   date range. Events shared with another person remain on that person's
+   calendar.
 5. Upload the ``.ics`` file in the file field and select **Import**.
    Odoo creates new events and updates existing events with the same
    UID. Importing the same file again should not create extra events.
