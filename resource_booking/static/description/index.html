@@ -462,18 +462,22 @@ It will also be the default duration for each booking, although that
 can be changed later if necessary.</li>
 <li>Set the <em>Modifications Deadline</em>, to forbid non-managers to alter
 dates of a booking when it’s too late.</li>
-<li>Choose one <em>Availability Calendar</em>. No bookings will exist outside
-of it.</li>
+<li>Choose one <em>Availability Calendar</em>. No bookings will exist outside of
+it.</li>
 <li>Under <em>Meeting defaults</em>, you will be able to fill some values that
 will be used by default on calendar meetings. These will appear in
 the global calendar when some booking is reserved.</li>
-<li>Choose some <em>Available resource combinations</em>. All combinations in
-the same line must be free to be booked together; otherwise the
-booking will not be able to be scheduled. You can sort them.</li>
-<li>Pick up one <em>Combination Assignment</em>. If you choose <em>Sorted</em>, then
-the order of the combinations you chose will indicate the one that
-is selected first. Of course, it must be free to be selected.</li>
-<li>Save.</li>
+<li>Choose a <em>Booking mode</em>.<ul>
+<li>For <em>By combination</em>, add the available combinations and choose a
+<em>Combination Assignment</em>. With <em>Sorted</em>, the first free combination
+in the list is selected. Every resource in that combination must be
+free.</li>
+<li>For <em>By resources</em>, add the <em>Available resources</em>. The person
+creating the booking selects the resources for each booking.</li>
+</ul>
+</li>
+<li>Save. The booking mode is locked while the type has bookings with a
+meeting.</li>
 </ol>
 </div>
 <div class="section" id="usage">
@@ -500,10 +504,11 @@ bookings.</li>
 <li>Click on <em>Booking Count</em>.</li>
 <li>Click on a free slot.</li>
 <li>Fill the <em>Requester</em>, which may or not be yourself.</li>
-<li>Uncheck <em>Auto assign</em> and pick one <em>Resources combination</em>, in case
-the one assigned automatically isn’t the one you want.</li>
+<li>In <em>By resources</em> mode, select the <em>Resources</em> you want to book. In
+<em>By combination</em> mode, uncheck <em>Auto assign</em> to pick a specific
+<em>Resources combination</em>.</li>
 </ol>
-<p>To invite someone to book a resource combination from the portal:</p>
+<p>To invite someone to schedule a booking from the portal:</p>
 <ol class="arabic simple">
 <li>Go to <em>Resource Bookings &gt; Types</em>.</li>
 <li>Pick the type of booking you want.</li>
@@ -511,10 +516,10 @@ the one assigned automatically isn’t the one you want.</li>
 <li>Click on the list view icon.</li>
 <li>Click on <em>Create</em>.</li>
 <li>Fill the <em>Requester</em>.</li>
-<li>Uncheck <em>Auto assign</em> and pick one <em>Resources combination</em>, if you
-want that the requester is assigned to that combination. Otherwise,
-leave it empty, and some free combination will be assigned
-automatically when the requester picks a free slot.</li>
+<li>In <em>By resources</em> mode, select the <em>Resources</em> before sharing the
+booking. In <em>By combination</em> mode, uncheck <em>Auto assign</em> to pick a
+specific combination. With automatic assignment, a free combination
+is selected when the requester picks a slot.</li>
 <li>Choose the <em>duration</em>, in case it is different from the one
 specified in the resource booking type.</li>
 <li>Click on <em>Share &gt; Send</em>.</li>
