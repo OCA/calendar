@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: resource_booking
 #. odoo-python
@@ -52,267 +54,328 @@ msgstr ""
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/resource_booking_combination.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "%(resources)s (using calendar %(calendar)s)"
-msgstr ""
+msgstr "%(resources)s (usando o calendario %(calendar)s)"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.alert_availability_lost
+#, fuzzy
 msgid ""
 "<br/>\n"
 "                        Error details:"
 msgstr ""
+"<br/>\n"
+"                        Detalles do erro:"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-calendar\"/>\n"
 "                            Reschedule"
 msgstr ""
+"<i class=\"fa fa-calendar\"/>\n"
+"                            Reprogramar"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-calendar\"/>\n"
 "                            Schedule"
 msgstr ""
+"<i class=\"fa fa-calendar\"/>\n"
+"                            Programar"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-comment\"/>\n"
 "                        Feedback"
 msgstr ""
+"<i class=\"fa fa-comment\"/>\n"
+"                        Comentarios"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-times\"/>\n"
 "                                Cancel this booking"
 msgstr ""
+"<i class=\"fa fa-times\"/>\n"
+"                                Cancelar esta reserva/cita"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid ""
 "<i class=\"fa fa-times\"/>\n"
 "                            Cancel"
 msgstr ""
+"<i class=\"fa fa-times\"/>\n"
+"                            Cancelar"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_header
+#, fuzzy
 msgid "<small class=\"text-right\">State:</small>"
-msgstr ""
+msgstr "<small class=\"text-right\">Estado:</small>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "<span>Preview</span>"
-msgstr ""
+msgstr "<span>Vista previa</span>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Advice:</strong>"
-msgstr ""
+msgstr "<strong>Aviso:</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Booked resources:</strong>"
-msgstr ""
+msgstr "<strong>Recursos reservados:</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Dates:</strong>"
-msgstr ""
+msgstr "<strong>Datas:</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Duration:</strong>"
-msgstr ""
+msgstr "<strong>Duración:</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Location:</strong>"
-msgstr ""
+msgstr "<strong>Localización:</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Meeting URL:</strong>"
-msgstr ""
+msgstr "<strong>URL da reunión:</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Requested by:</strong>"
-msgstr ""
+msgstr "<strong>Solicitado por:</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.alert_availability_lost
+#, fuzzy
 msgid "<strong>The chosen schedule is no longer available.</strong>"
-msgstr ""
+msgstr "<strong>O horario escollido xa non está dispoñible.</strong>"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "<strong>Type:</strong>"
-msgstr ""
+msgstr "<strong>Tipo:</strong>"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__access_warning
+#, fuzzy
 msgid "Access warning"
-msgstr ""
+msgstr "Advertencia de acceso"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_mail_activity_type__category
+#, fuzzy
 msgid "Action"
-msgstr ""
+msgstr "Acción"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_needaction
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_mail_activity_type__category
+#, fuzzy
 msgid ""
 "Actions may trigger specific behavior like opening calendar view or "
 "automatically mark as done when a document is uploaded"
 msgstr ""
+"As accións poden desencadear comportamentos específicos, como abrir a vista "
+"de calendario ou marcar automaticamente como feita ao subir un documento"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__active
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__active
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__active
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_ids
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_ids
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_mail_activity
+#, fuzzy
 msgid "Activity"
-msgstr ""
+msgstr "Actividade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_exception_decoration
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_exception_decoration
+#, fuzzy
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Indicador de excepción de actividade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_state
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_state
+#, fuzzy
 msgid "Activity State"
-msgstr ""
+msgstr "Estado da actividade"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_mail_activity_type
+#, fuzzy
 msgid "Activity Type"
-msgstr ""
+msgstr "Tipo de actividade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_type_icon
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_type_icon
+#, fuzzy
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Icona do tipo de actividade"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "All times are displayed using this timezone:"
-msgstr ""
+msgstr "Todos os horarios móstranse usando esta zona horaria:"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__duration
+#, fuzzy
 msgid ""
 "Amount of time that the resources will be booked and unavailable for others."
 msgstr ""
+"Cantidade de tempo que os recursos estarán reservados e non estarán "
+"dispoñibles para outros."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_combination_view_form
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_type_view_form
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "Are you sure?"
-msgstr ""
+msgstr "Está seguro?"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_attachment_count
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__partner_ids
+#, fuzzy
 msgid "Attendees"
-msgstr ""
+msgstr "Asistentes"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__combination_auto_assign
+#, fuzzy
 msgid "Auto assigned"
-msgstr ""
+msgstr "Asignado automaticamente"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Auto-assigned:"
-msgstr ""
+msgstr "Asignado automaticamente:"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__resource_calendar_id
+#, fuzzy
 msgid "Availability Calendar"
-msgstr ""
+msgstr "Calendario de dispoñibilidade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__combination_rel_ids
+#, fuzzy
 msgid "Available resource combinations"
-msgstr ""
+msgstr "Combinacións de recursos dispoñibles"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_resource_booking_combination
+#, fuzzy
 msgid "Bookable resource combinations"
-msgstr ""
+msgstr "Combinacións de recursos reservables"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_header
+#, fuzzy
 msgid "Booking"
-msgstr ""
+msgstr "Reserva"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__booking_activity_ids
+#, fuzzy
 msgid "Booking Activities"
-msgstr ""
+msgstr "Actividades de reserva"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__booking_count
+#, fuzzy
 msgid "Booking Count"
-msgstr ""
+msgstr "Conta de reservas/citas"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__booking_count
+#, fuzzy
 msgid "Booking count"
-msgstr ""
+msgstr "Conta de reservas/citas"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__duration
+#, fuzzy
 msgid "Booking default duration."
-msgstr ""
+msgstr "Duración predeterminada da reserva."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_my_bookings
+#, fuzzy
 msgid "Booking ref."
-msgstr ""
+msgstr "Ref. reserva/cita"
 
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/resource_booking_combination.py:0
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__type_count
-#, python-format
+#, fuzzy, python-format
 msgid "Booking types"
-msgstr ""
+msgstr "Tipos de reserva/cita"
 
 #. module: resource_booking
 #. odoo-python
@@ -329,979 +392,1193 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_my_home
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_calendar
 #: model_terms:ir.ui.view,arch_db:resource_booking.view_partner_form
-#, python-format
+#, fuzzy, python-format
 msgid "Bookings"
-msgstr ""
+msgstr "Reservas/citas"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__booking_ids
+#, fuzzy
 msgid "Bookings available for this type"
-msgstr ""
+msgstr "Reservas/citas dispoñibles para este tipo"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_calendar_event
+#, fuzzy
 msgid "Calendar Event"
-msgstr ""
+msgstr "Evento de calendario"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: resource_booking
 #: model:ir.model.fields.selection,name:resource_booking.selection__resource_booking__state__canceled
+#, fuzzy
 msgid "Canceled"
-msgstr ""
+msgstr "Cancelado"
 
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/resource_booking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Cannot schedule these bookings because no resources are selected for them:\n"
 "\n"
 "- %s"
 msgstr ""
+"Non se poden programar estas reservas/citas porque non se seleccionaron "
+"recursos para elas:\n"
+"\n"
+"- %s"
 
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/resource_booking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Cannot schedule these bookings because they do not fit in their type or resources calendars, or because all resources are busy:\n"
 "\n"
 "- %s"
 msgstr ""
+"Non se poden programar estas reservas/citas porque non encaixan nos "
+"calendarios dos seus tipos ou recursos, ou porque todos os seus recursos "
+"están ocupados:\n"
+"\n"
+"- %s"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__combination_assignment
+#, fuzzy
 msgid ""
 "Choose how to auto-assign resource combinations. It has no effect if "
 "assigned manually."
 msgstr ""
+"Escolla como asignar automaticamente combinacións de recursos. Non ten "
+"ningún efecto se se asigna manualmente."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.alert_availability_lost
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "Close"
-msgstr ""
+msgstr "Pechar"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__combination_id
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Combination"
-msgstr ""
+msgstr "Combinación"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__combination_assignment
+#, fuzzy
 msgid "Combination Assignment"
-msgstr ""
+msgstr "Asignación de combinacións"
 
 #. module: resource_booking
 #: model:ir.ui.menu,name:resource_booking.resource_booking_combination_menu
+#, fuzzy
 msgid "Combinations"
-msgstr ""
+msgstr "Combinacións"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__company_id
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_type_view_search
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__company_id
+#, fuzzy
 msgid "Company where this booking type is available."
-msgstr ""
+msgstr "Empresa na que este tipo de reservas/citas está dispoñible."
 
 #. module: resource_booking
 #: model:ir.ui.menu,name:resource_booking.resource_booking_type_configuration_menu
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Confirm"
-msgstr ""
+msgstr "Confirmar"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "Confirm booking"
-msgstr ""
+msgstr "Confirmar reserva/cita"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid ""
 "Confirm that the requesting partner and yourself will attend the scheduled "
 "meeting."
 msgstr ""
+"Confirmar que o solicitante e vostede mesmo asistirán á reunión programada."
 
 #. module: resource_booking
 #: model:ir.model.fields.selection,name:resource_booking.selection__resource_booking__state__confirmed
+#, fuzzy
 msgid "Confirmed"
-msgstr ""
+msgstr "Confirmado"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_res_partner
+#, fuzzy
 msgid "Contact"
-msgstr ""
+msgstr "Contacto"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__create_uid
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__create_uid
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__create_uid
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__create_date
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__create_date
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__create_date
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_header
+#, fuzzy
 msgid "Current state of this booking"
-msgstr ""
+msgstr "Estado actual desta reserva/cita"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__access_url
+#, fuzzy
 msgid "Customer Portal URL"
-msgstr ""
+msgstr "URL do portal de cliente"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_my_bookings
+#, fuzzy
 msgid "Date"
-msgstr ""
+msgstr "Data"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.message_combination_assigned
+#, fuzzy
 msgid ""
 "Dear user,\n"
 "            <br/>\n"
 "            You have been assigned to the"
 msgstr ""
+"Estimado usuario,\n"
+"            <br/>\n"
+"            Foi asignado a"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__alarm_ids
+#, fuzzy
 msgid "Default reminders"
-msgstr ""
+msgstr "Recordatorios predeterminados"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__categ_ids
+#, fuzzy
 msgid "Default tags"
-msgstr ""
+msgstr "Etiquetas predeterminadas"
 
 #. module: resource_booking
 #: model_terms:ir.actions.act_window,help:resource_booking.resource_booking_combination_action
+#, fuzzy
 msgid "Define bookable resource combinations."
-msgstr ""
+msgstr "Defina as combinacións de recursos reservables."
 
 #. module: resource_booking
 #: model_terms:ir.actions.act_window,help:resource_booking.resource_booking_type_action
+#, fuzzy
 msgid "Define resource booking types."
-msgstr ""
+msgstr "Defina os tipos de reservas/citas de recursos."
 
 #. module: resource_booking
 #: model_terms:ir.actions.act_window,help:resource_booking.resource_booking_action
+#, fuzzy
 msgid "Define resource bookings."
-msgstr ""
+msgstr "Defina as reservas/citas de recursos."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__display_name
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__display_name
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__display_name
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__duration
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__duration
+#, fuzzy
 msgid "Duration"
-msgstr ""
+msgstr "Duración"
 
 #. module: resource_booking
 #: model:ir.model.constraint,message:resource_booking.constraint_resource_booking_type_duration_positive
+#, fuzzy
 msgid "Duration must be positive."
-msgstr ""
+msgstr "A duración debe ser positiva."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "Duration:"
-msgstr ""
+msgstr "Duración:"
 
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/mail_activity.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Feedback: %(feedback)s"
-msgstr ""
+msgstr "Comentarios: %(feedback)s"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_follower_ids
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_partner_ids
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__activity_type_icon
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__activity_type_icon
+#, fuzzy
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icona de Font Awesome p. ex. fa-tasks"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_combination__forced_calendar_id
+#, fuzzy
 msgid "Force a specific calendar, instead of combining the resources'."
-msgstr ""
+msgstr "Forzar un calendario específico, en lugar de combinar os dos recursos."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__forced_calendar_id
+#, fuzzy
 msgid "Forced calendar"
-msgstr ""
+msgstr "Calendario forzado"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "Go back"
-msgstr ""
+msgstr "Volver"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_type_view_search
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__has_message
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_exception_icon
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_exception_icon
+#, fuzzy
 msgid "Icon"
-msgstr ""
+msgstr "Icona"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__activity_exception_icon
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__activity_exception_icon
+#, fuzzy
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Icona para indicar unha actividade de excepción."
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__message_needaction
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__message_has_error
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "If you cancel this booking:"
-msgstr ""
+msgstr "Se cancela esta reserva/cita:"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__slot_duration
+#, fuzzy
 msgid "Interval offered to start each resource booking."
-msgstr ""
+msgstr "Intervalo ofrecido para iniciar a reserva de cada recurso."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Invite requesting partner to portal."
-msgstr ""
+msgstr "Convidar o solicitante ao portal."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Involving me"
-msgstr ""
+msgstr "Correspóndenme"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_is_follower
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__is_modifiable
+#, fuzzy
 msgid "Is Modifiable"
-msgstr ""
+msgstr "É modificable"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__is_overdue
+#, fuzzy
 msgid "Is Overdue"
-msgstr ""
+msgstr "Está vencida"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "It will be unscheduled."
-msgstr ""
+msgstr "Desaxendarase."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "It will disappear from your bookings list."
-msgstr ""
+msgstr "Desaparecerá da súa lista de reservas/citas."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking____last_update
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination____last_update
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type____last_update
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__write_uid
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__write_uid
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__write_uid
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__write_date
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__write_date
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__write_date
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__name
+#, fuzzy
 msgid "Leave empty to autogenerate a booking name."
-msgstr ""
+msgstr "Deixe baleiro para xerar automaticamente un nome de reserva."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__location
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__location
+#, fuzzy
 msgid "Location"
-msgstr ""
+msgstr "Localización"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_main_attachment_id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_main_attachment_id
+#, fuzzy
 msgid "Main Attachment"
-msgstr ""
+msgstr "Anexos principais"
 
 #. module: resource_booking
 #: model:res.groups,name:resource_booking.group_manager
+#, fuzzy
 msgid "Manager"
-msgstr ""
+msgstr "Xerente"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Manually assigned:"
-msgstr ""
+msgstr "Asignado manualmente:"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__meeting_id
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Meeting"
-msgstr ""
+msgstr "Reunión"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__videocall_location
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__videocall_location
+#, fuzzy
 msgid "Meeting URL"
-msgstr ""
+msgstr "URL da reunión"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__meeting_id
+#, fuzzy
 msgid "Meeting confirmed for this booking."
-msgstr ""
+msgstr "Reunión confirmada para esta reserva/cita."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_type_view_form
+#, fuzzy
 msgid "Meeting defaults"
-msgstr ""
+msgstr "Valores predeterminados para a reunión"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__alarm_ids
+#, fuzzy
 msgid "Meetings will be created with these reminders by default."
-msgstr ""
+msgstr "As reunións crearanse con estes recordatorios predeterminados."
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__categ_ids
+#, fuzzy
 msgid "Meetings will be created with these tags by default."
-msgstr ""
+msgstr "As reunións crearanse con estas etiquetas predeterminadas."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_has_error
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "Message and communication history"
-msgstr ""
+msgstr "Historial de mensaxes e comunicacións"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_ids
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: resource_booking
 #: model:ir.model.constraint,message:resource_booking.constraint_resource_booking_combination_required_if_event
+#, fuzzy
 msgid "Missing resource booking combination."
-msgstr ""
+msgstr "Falta a combinación de reserva de recursos."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__modifications_deadline
+#, fuzzy
 msgid "Modifications Deadline"
-msgstr ""
+msgstr "Data límite para modificacións"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__my_activity_date_deadline
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__my_activity_date_deadline
+#, fuzzy
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Data límite da miña actividade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__name
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__name
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__name
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__type_name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_calendar_event_id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_calendar_event_id
+#, fuzzy
 msgid "Next Activity Calendar Event"
-msgstr ""
+msgstr "Seguinte evento no calendario de actividades."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_date_deadline
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_date_deadline
+#, fuzzy
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Data límite da seguinte actividade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_summary
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_summary
+#, fuzzy
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumo da seguinte actividade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_type_id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_type_id
+#, fuzzy
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo da seguinte actividade"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "Next month"
-msgstr ""
+msgstr "Seguinte mes"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "No free slots found this month."
-msgstr ""
+msgstr "Non quedan ocos libres este mes."
 
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/resource_booking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "No resource combinations available on %s"
-msgstr ""
+msgstr "Non hai combinacións de recursos dispoñibles en %s"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_needaction_counter
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__message_has_error_counter
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__message_needaction_counter
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__message_has_error_counter
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: resource_booking
 #: model:ir.model.constraint,message:resource_booking.constraint_resource_booking_unique_meeting_id
+#, fuzzy
 msgid "Only one event per resource booking can exist."
-msgstr ""
+msgstr "Só pode existir un evento por reserva de recursos."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.mail_activity_view_form_popup
+#, fuzzy
 msgid "Open Resource Booking"
-msgstr ""
+msgstr "Abrir unha reserva de recursos"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Open a calendar to schedule a meeting for this booking request."
 msgstr ""
+"Abrir un calendario para axendar unha reunión para esta solicitude de "
+"reserva/cita."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__user_id
+#, fuzzy
 msgid "Organizer"
-msgstr ""
+msgstr "Organizador"
 
 #. module: resource_booking
 #: model:ir.model.fields.selection,name:resource_booking.selection__resource_booking__state__pending
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__state
+#, fuzzy
 msgid ""
 "Pending: No meeting scheduled.\n"
 "Scheduled: The requester has not confirmed attendance yet.\n"
 "Confirmed: Meeting scheduled, and requester attendance confirmed.\n"
 "Canceled: Meeting removed, booking archived."
 msgstr ""
+"Pendente: Non se axendou ningunha reunión.\n"
+"Axendada: O solicitante aínda non confirmou a súa asistencia.\n"
+"Confirmada: A reunión foi axendada e o solicitante confirmou a súa "
+"asistencia.\n"
+"Cancelada: A reunión eliminouse e a reserva/cita arquivouse."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
+#, fuzzy
 msgid "Please confirm this is really what you want."
-msgstr ""
+msgstr "Por favor, confirme que isto é o que de verdade quere facer."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__access_url
+#, fuzzy
 msgid "Portal Access URL"
-msgstr ""
+msgstr "URL de acceso ao portal"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "Previous month"
-msgstr ""
+msgstr "Mes anterior"
 
 #. module: resource_booking
 #: model:ir.model.fields.selection,name:resource_booking.selection__resource_booking_type__combination_assignment__random
+#, fuzzy
 msgid "Randomly: order is not important"
-msgstr ""
+msgstr "Aleatoria: a orde non é importante"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__partner_id
+#, fuzzy
 msgid "Requester"
-msgstr ""
+msgstr "Solicitante"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__requester_advice
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__requester_advice
+#, fuzzy
 msgid "Requester Advice"
-msgstr ""
+msgstr "Aviso ao solicitante"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_resource_booking
 #: model:ir.module.category,name:resource_booking.category_resource_booking
 #: model:mail.activity.type,name:resource_booking.mail_activity_data_resource_booking
+#, fuzzy
 msgid "Resource Booking"
-msgstr ""
+msgstr "Reserva de recursos"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Resource Booking Name"
-msgstr ""
+msgstr "Nome da reserva de recursos"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_resource_booking_type
+#, fuzzy
 msgid "Resource Booking Type"
-msgstr ""
+msgstr "Tipo de reserva de recursos"
 
 #. module: resource_booking
 #: model:ir.ui.menu,name:resource_booking.resource_booking_main_menu
+#, fuzzy
 msgid "Resource Bookings"
-msgstr ""
+msgstr "Reservas de recursos"
 
 #. module: resource_booking
 #: model:ir.ui.menu,name:resource_booking.menu_view_resource_calendar_leaves_search
+#, fuzzy
 msgid "Resource Time Off"
-msgstr ""
+msgstr "Ausencia de recurso"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_resource_calendar
+#, fuzzy
 msgid "Resource Working Time"
-msgstr ""
+msgstr "Tempo de traballo de recursos"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_calendar_event__resource_booking_ids
 #: model:ir.model.fields,field_description:resource_booking.field_mail_activity__booking_id
 #: model:ir.model.fields.selection,name:resource_booking.selection__mail_activity_type__category__resource_booking
+#, fuzzy
 msgid "Resource booking"
-msgstr ""
+msgstr "Reserva de recursos"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_res_partner__resource_booking_count
 #: model:ir.model.fields,field_description:resource_booking.field_res_users__resource_booking_count
+#, fuzzy
 msgid "Resource booking count"
-msgstr ""
+msgstr "Cantidade de reservas de recursos"
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_resource_booking_type_combination_rel
+#, fuzzy
 msgid "Resource booking type relation with combinations"
-msgstr ""
+msgstr "Relación do tipo de reservas de recursos coas súas combinacións"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__type_rel_ids
+#, fuzzy
 msgid "Resource booking types"
-msgstr ""
+msgstr "Tipos de reserva de recursos"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_combination__type_rel_ids
+#, fuzzy
 msgid "Resource booking types where this combination is available."
-msgstr ""
+msgstr "Tipos de reserva de recursos onde esta combinación está dispoñible."
 
 #. module: resource_booking
 #: model:ir.actions.act_window,name:resource_booking.resource_booking_combination_action
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_type_view_form
+#, fuzzy
 msgid "Resource combinations"
-msgstr ""
+msgstr "Combinacións de recursos"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__combination_rel_ids
+#, fuzzy
 msgid "Resource combinations available for this type of bookings."
-msgstr ""
+msgstr "Combinacións de recursos dispoñibles para este tipo de reservas/citas."
 
 #. module: resource_booking
 #: model:ir.model,name:resource_booking.model_resource_resource
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_combination__resource_ids
 #: model:ir.ui.menu,name:resource_booking.menu_resource_resource
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_my_bookings
+#, fuzzy
 msgid "Resources"
-msgstr ""
+msgstr "Recursos"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__combination_id
+#, fuzzy
 msgid "Resources combination"
-msgstr ""
+msgstr "Combinación de recursos"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_combination__resource_ids
+#, fuzzy
 msgid "Resources that must be free to be booked together."
-msgstr ""
+msgstr "Recursos que deben estar libres para reservarse xuntos."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__activity_user_id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__activity_user_id
+#, fuzzy
 msgid "Responsible User"
-msgstr ""
+msgstr "Usuario responsable"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__resource_calendar_id
+#, fuzzy
 msgid "Restrict bookings to this schedule."
-msgstr ""
+msgstr "Restrinxir as reservas/citas a este horario."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_breadcrumbs
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Schedule"
-msgstr ""
+msgstr "Programar"
 
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/resource_booking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Schedule booking"
-msgstr ""
+msgstr "Axendar reserva/cita"
 
 #. module: resource_booking
 #: model:ir.model.fields.selection,name:resource_booking.selection__resource_booking__state__scheduled
+#, fuzzy
 msgid "Scheduled"
-msgstr ""
+msgstr "Planificado"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Scheduled or confirmed"
-msgstr ""
+msgstr "Axendada ou confirmada"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__access_token
+#, fuzzy
 msgid "Security Token"
-msgstr ""
+msgstr "Token de seguridade"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Set pending"
-msgstr ""
+msgstr "Pór pendente"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Set to pending"
-msgstr ""
+msgstr "Establecer como pendente"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_type_view_form
+#, fuzzy
 msgid "Settings"
-msgstr ""
+msgstr "Axustes"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Share"
-msgstr ""
+msgstr "Compartir"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__slot_duration
+#, fuzzy
 msgid "Slot Duration"
-msgstr ""
+msgstr "Duración do intervalo"
 
 #. module: resource_booking
 #: model:ir.model.fields.selection,name:resource_booking.selection__resource_booking_type__combination_assignment__sorted
+#, fuzzy
 msgid "Sorted: pick the first one that is free"
-msgstr ""
+msgstr "Ordenada: escoller o primeiro que estea libre"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__start
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Start"
-msgstr ""
+msgstr "Iniciar"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Start date"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "Start:"
-msgstr ""
+msgstr "Inicio:"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__state
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_my_bookings
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__activity_state
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__activity_state
+#, fuzzy
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado baseado en actividades\n"
+"Vencida: a data límite xa pasou\n"
+"Hoxe: a data límite é hoxe\n"
+"Planificada: actividades futuras."
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__stop
+#, fuzzy
 msgid "Stop"
-msgstr ""
+msgstr "Deter"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__categ_ids
+#, fuzzy
 msgid "Tags"
-msgstr ""
+msgstr "Etiquetas"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__requester_advice
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__requester_advice
+#, fuzzy
 msgid ""
 "Text that will appear by default in portal invitation emails and in calendar"
 " views for scheduling."
 msgstr ""
+"Texto que aparecerá de forma predeterminada nos correos electrónicos de "
+"invitación ao portal e nas vistas de calendario para axendar."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_my_bookings
+#, fuzzy
 msgid "There are currently no bookings for your account."
-msgstr ""
+msgstr "Actualmente non hai reservas/citas na súa conta."
 
 #. module: resource_booking
 #: model_terms:ir.actions.act_window,help:resource_booking.resource_booking_type_action
+#, fuzzy
 msgid ""
 "These records categorize resource bookings and apply restrictions to them, "
 "such as available resource combinations, availability schedules and interval"
 " duration."
 msgstr ""
+"Estes rexistros categorizan as reservas/citas de recursos e aplícanlles "
+"restricións, como combinacións de recursos dispoñibles, horarios de "
+"dispoñibilidade e duración dos intervalos."
 
 #. module: resource_booking
 #: model_terms:ir.actions.act_window,help:resource_booking.resource_booking_combination_action
+#, fuzzy
 msgid ""
 "These records define resource combinations that can be booked together in "
 "specified schedules and intervals."
 msgstr ""
+"Estes rexistros definen combinacións de recursos que se poden reservar "
+"xuntas en horarios e intervalos especificados."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_portal_form
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "This booking exceeded its modifications deadline."
-msgstr ""
+msgstr "Esta reserva/cita superou a súa data límite para modificacións."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid ""
 "This will remove the associated meeting to unschedule the booking. Are you "
 "sure?"
 msgstr ""
+"Isto eliminará a reunión asociada para desaxendar esta reserva/cita. Está "
+"seguro?"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid ""
 "Try next month\n"
 "                    <i class=\"fa fa-chevron-right\"/>"
 msgstr ""
+"Tentar o mes seguinte\n"
+"                    <i class=\"fa fa-chevron-right\"/>"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__type_id
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type_combination_rel__type_id
 #: model_terms:ir.ui.view,arch_db:resource_booking.portal_my_bookings
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_search
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__activity_exception_decoration
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__activity_exception_decoration
+#, fuzzy
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividade de excepción no rexistro."
 
 #. module: resource_booking
 #: model:ir.actions.act_window,name:resource_booking.resource_booking_type_action
 #: model:ir.ui.menu,name:resource_booking.resource_booking_type_menu
+#, fuzzy
 msgid "Types"
-msgstr ""
+msgstr "Tipos"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Unschedule"
-msgstr ""
+msgstr "Desaxendar"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Unschedule this booking and archive it."
-msgstr ""
+msgstr "Desaxendar esta reserva/cita e arquivala."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.resource_booking_view_form
+#, fuzzy
 msgid "Unschedule this booking."
-msgstr ""
+msgstr "Desaxendar esta reserva/cita."
 
 #. module: resource_booking
 #: model:res.groups,name:resource_booking.group_user
+#, fuzzy
 msgid "User"
-msgstr ""
+msgstr "Usuario"
 
 #. module: resource_booking
 #: model:res.groups,comment:resource_booking.group_user
+#, fuzzy
 msgid "Users allowed to book resources"
-msgstr ""
+msgstr "Usuarios que poden reservar recursos"
 
 #. module: resource_booking
 #: model:res.groups,comment:resource_booking.group_manager
+#, fuzzy
 msgid "Users allowed to manage resource booking configurations."
-msgstr ""
+msgstr "Usuarios que poden xestionar a configuración das reservas de recursos."
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.message_combination_assigned
+#, fuzzy
 msgid "View"
-msgstr ""
+msgstr "Vista"
 
 #. module: resource_booking
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking__website_message_ids
 #: model:ir.model.fields,field_description:resource_booking.field_resource_booking_type__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__website_message_ids
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__combination_auto_assign
+#, fuzzy
 msgid ""
 "When checked, resource combinations will be (un)assigned automatically based"
 " on their availability during the booking dates."
 msgstr ""
+"Cando estea marcado, as combinacións de recursos asignaranse ou "
+"desasignaranse automaticamente segundo a súa dispoñibilidade durante as "
+"datas da reserva."
 
 #. module: resource_booking
 #: model_terms:ir.actions.act_window,help:resource_booking.resource_booking_action
+#, fuzzy
 msgid ""
 "When scheduled, resources will be blocked. When pending, it means the "
 "requester didn't place the booking yet."
 msgstr ""
+"Cando estea axendada, os recursos estarán bloqueados. Cando estea pendente, "
+"significa que o solicitante aínda non fixo a reserva/cita."
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking_type__modifications_deadline
+#, fuzzy
 msgid ""
 "When this deadline has been exceeded, if a booking was not yet confirmed, it"
 " will be canceled automatically. Also, only booking managers will be able to"
 " unschedule or reschedule them. The value is expressed in hours."
 msgstr ""
+"Cando se supere esta data límite, se unha reserva/cita aínda non se "
+"confirmou, cancelarase automaticamente. Ademais, só os responsables de "
+"reservas/citas poderán desaxendala ou axendala de novo. O valor exprésase en "
+"horas."
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__user_id
+#, fuzzy
 msgid ""
 "Who organized this booking? Usually whoever created the record. It will "
 "appear as the calendar event organizer, when scheduled, and calendar "
 "notifications will be sent in his/her name."
 msgstr ""
+"Quen organizou esta reserva? Polo xeral, quen creou o rexistro. Aparecerá "
+"como organizador do evento do calendario, cando estea axendado, e as "
+"notificacións do calendario enviaranse no seu nome."
 
 #. module: resource_booking
 #: model:ir.model.fields,help:resource_booking.field_resource_booking__partner_ids
+#, fuzzy
 msgid "Who will attend this booking?"
-msgstr ""
+msgstr "Quen asistirá a esta reserva/cita?"
 
 #. module: resource_booking
 #: model:ir.ui.menu,name:resource_booking.menu_resource_calendar
+#, fuzzy
 msgid "Working Times"
-msgstr ""
+msgstr "Horarios de traballo"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.scheduling_calendar
+#, fuzzy
 msgid "You are about to confirm this booking:"
-msgstr ""
+msgstr "Está a piques de confirmar esta reserva/cita:"
 
 #. module: resource_booking
 #. odoo-python
 #: code:addons/resource_booking/models/calendar_event.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You are not allowed to alter these bookings because they exceeded their modification deadlines:\n"
 "\n"
 "- %s"
 msgstr ""
+"Non pode alterar estas reservas/citas porque superaron a súa data límite de "
+"modificacións:\n"
+"\n"
+"- %s"
 
 #. module: resource_booking
 #: model_terms:ir.ui.view,arch_db:resource_booking.message_combination_assigned
+#, fuzzy
 msgid "because you belong to the chosen resource combination:"
-msgstr ""
+msgstr "porque pertence á combinación de recursos elixida:"
