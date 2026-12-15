@@ -17,6 +17,9 @@
         "web.assets_backend": [
             "calendar_partner_color/static/src/views/**/*",
         ],
+        "web.qunit_suite_tests": [
+            "calendar_partner_color/static/tests/**/*",
+        ],
     },
     "installable": True,
     "development_status": "Beta",
