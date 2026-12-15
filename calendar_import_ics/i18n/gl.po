@@ -6,111 +6,134 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: calendar_import_ics
 #: model:ir.model,name:calendar_import_ics.model_calendar_event
+#, fuzzy
 msgid "Calendar Event"
-msgstr ""
+msgstr "Evento de calendario"
 
 #. module: calendar_import_ics
 #: model:ir.model,name:calendar_import_ics.model_calendar_import_ics
 #: model:res.groups,name:calendar_import_ics.group_calendar_import
+#, fuzzy
 msgid "Calendar Import Ics"
-msgstr ""
+msgstr "Importación de calendario ICS"
 
 #. module: calendar_import_ics
 #: model_terms:ir.ui.view,arch_db:calendar_import_ics.calendar_import_ics_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__import_end_date
+#, fuzzy
 msgid "End Import Date"
-msgstr ""
+msgstr "Data de fin da importación"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_event__event_identifier
+#, fuzzy
 msgid "Event Id"
-msgstr ""
+msgstr "Id do evento"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,help:calendar_import_ics.field_calendar_import_ics__do_remove_old_event
+#, fuzzy
 msgid ""
 "If checked, the previously imported events that are not in this import will "
 "be deleted"
 msgstr ""
+"Se está marcado, os eventos importados anteriormente que non estean nesta "
+"importación eliminaranse"
 
 #. module: calendar_import_ics
 #: model_terms:ir.ui.view,arch_db:calendar_import_ics.calendar_import_ics_form
+#, fuzzy
 msgid "Import"
-msgstr ""
+msgstr "Importar"
 
 #. module: calendar_import_ics
 #: model:ir.actions.act_window,name:calendar_import_ics.action_import_ics_wizard
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__import_ics_file
 #: model:ir.ui.menu,name:calendar_import_ics.menu_calendar_import_ics
+#, fuzzy
 msgid "Import Ics File"
-msgstr ""
+msgstr "Importar ficheiro ICS"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__import_ics_filename
+#, fuzzy
 msgid "Import Ics Filename"
-msgstr ""
+msgstr "Nome do ficheiro ICS de importación"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: calendar_import_ics
 #. odoo-python
 #: code:addons/calendar_import_ics/wizards/wizard_import_ics.py:0
+#, fuzzy
 msgid "Only ics files are supported"
-msgstr ""
+msgstr "Só se admiten ficheiros ics"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__partner_id
+#, fuzzy
 msgid "Partner"
-msgstr ""
+msgstr "Contacto"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__do_remove_old_event
+#, fuzzy
 msgid "Remove old events?"
-msgstr ""
+msgstr "Retirar os eventos antigos?"
 
 #. module: calendar_import_ics
 #: model:ir.model.fields,field_description:calendar_import_ics.field_calendar_import_ics__import_start_date
+#, fuzzy
 msgid "Start Import Date"
-msgstr ""
+msgstr "Data de inicio da importación"
