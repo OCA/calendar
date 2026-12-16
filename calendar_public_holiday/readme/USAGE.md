@@ -23,4 +23,17 @@ For generating public holidays from a template:
     negative value to subtract days (e.g. Good Friday is Easter Sunday
     with an offset of -2).
 3.  Set the year and press "Generate Holidays". The public holidays of
-    that year and country are created, existing ones are replaced.
+    that year and country are created and the year is reset.
+    Holidays created by this template before for that year are
+    replaced, other holidays (entered manually or created by another
+    template, e.g. a template "Company Days Off" for days off like
+    December 24th) are kept.
+
+    Holidays of the template falling on the same date for the same
+    states are merged into one holiday (e.g. Labour Day and Ascension
+    Day on May 1st 2008). A holiday is skipped when another holiday
+    already exists on that date for the same or overlapping states, the
+    skipped holidays are listed in a notification. A skipped holiday is
+    not created later when the conflicting holiday is removed (e.g. by
+    generating its template again): generate the template again in that
+    case.

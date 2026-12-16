@@ -143,4 +143,5 @@ class CalendarPublicHolidayTemplateLine(models.Model):
             "variable_date": self.date_type != "fixed",
             "state_ids": [(6, 0, self.state_ids.ids)],
             "public_holiday_id": public_holiday.id,
+            "template_id": self.template_id.id,
         }
