@@ -6,15 +6,38 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2026-12-15 18:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
+"Language: gl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"Language: gl\n"
-"PO-Revision-Date: 2026-12-15 18:47+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
+
+#. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template.py:0
+msgid "%(name)s (%(date)s, existing: %(existing)s)"
+msgstr ""
+
+#. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template_line.py:0
+msgid "A date is required for the fixed holiday %s."
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__active
+msgid "Active"
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model_terms:ir.ui.view,arch_db:calendar_public_holiday.view_calendar_public_holiday_template_form
+#: model_terms:ir.ui.view,arch_db:calendar_public_holiday.view_calendar_public_holiday_template_search
+msgid "Archived"
+msgstr ""
 
 #. module: calendar_public_holiday
 #: model_terms:ir.ui.view,arch_db:calendar_public_holiday.calendar_public_holiday_next_year_view
@@ -22,16 +45,24 @@ msgstr ""
 msgid ""
 "By default, the most recent public holidays\n"
 "                            for each country are used as template to create\n"
-"                            public holidays for the year following the templates.\n"
+"                            public holidays for the year following the "
+"templates.\n"
 "                            <br/><br/>\n"
-"                            Normally, you should not need to input anything in\n"
-"                            optional fields and only need to click on the button\n"
+"                            Normally, you should not need to input anything "
+"in\n"
+"                            optional fields and only need to click on the "
+"button\n"
 "                            \"Create\"."
 msgstr ""
 "Por defecto, os días festivos máis recentes de cada país úsanse como modelo "
 "para crear o calendario do ano seguinte.\n"
 "<br/><br/>\n"
 "Normalmente non fará falta introducir nada, só é necesario premer en 'Crear'."
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields.selection,name:calendar_public_holiday.selection__calendar_public_holiday_template_line__date_type__calculated
+msgid "Calculated (Python Code)"
+msgstr ""
 
 #. module: calendar_public_holiday
 #: model:ir.model,name:calendar_public_holiday.model_calendar_public_holiday
@@ -44,6 +75,16 @@ msgstr "Calendario de días festivos"
 #, fuzzy
 msgid "Calendar Public Holiday Line"
 msgstr "Liña de días festivos do calendario"
+
+#. module: calendar_public_holiday
+#: model:ir.model,name:calendar_public_holiday.model_calendar_public_holiday_template
+msgid "Calendar Public Holiday Template"
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model,name:calendar_public_holiday.model_calendar_public_holiday_template_line
+msgid "Calendar Public Holiday Template Line"
+msgstr ""
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__year
@@ -60,6 +101,7 @@ msgstr "Cancelar"
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__country_id
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__country_id
 #, fuzzy
 msgid "Country"
 msgstr "País"
@@ -88,6 +130,8 @@ msgstr "Crear un día festivo a partir dos xa existentes"
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__create_uid
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__create_uid
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__create_uid
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__create_uid
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__create_uid
 #, fuzzy
 msgid "Created by"
 msgstr "Creado por"
@@ -96,15 +140,23 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__create_date
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__create_date
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__create_date
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__create_date
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__create_date
 #, fuzzy
 msgid "Created on"
 msgstr "Creado o"
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__date
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__date
 #, fuzzy
 msgid "Date"
 msgstr "Data"
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__date_type
+msgid "Date Type"
+msgstr ""
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__variable_date
@@ -124,18 +176,62 @@ msgstr ""
 "ao que se asignan"
 
 #. module: calendar_public_holiday
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__day_offset
+msgid "Day Offset"
+msgstr ""
+
+#. module: calendar_public_holiday
 #: model_terms:ir.ui.view,arch_db:calendar_public_holiday.calendar_public_holiday_next_year_view
 #, fuzzy
 msgid "Defaults"
 msgstr "Valores predeterminados"
 
 #. module: calendar_public_holiday
+#: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_template__name
+msgid ""
+"Describes which holidays the template contains, e.g. the name of the country "
+"or 'Company Days Off'. Several templates can be used for the same country: "
+"generating a template only replaces the holidays it created."
+msgstr ""
+
+#. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__display_name
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__display_name
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__display_name
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__display_name
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__display_name
 #, fuzzy
 msgid "Display Name"
 msgstr "Nome para mostrar"
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields.selection,name:calendar_public_holiday.selection__calendar_public_holiday_template_line__date_type__easter
+msgid "Easter Sunday"
+msgstr ""
+
+#. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template_line.py:0
+msgid ""
+"Error while evaluating the python code of the holiday %(name)s: %(error)s"
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields.selection,name:calendar_public_holiday.selection__calendar_public_holiday_template_line__date_type__fixed
+msgid "Fixed Date"
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_template_line__date_type
+msgid ""
+"Fixed Date: the day and month of the date are used every year.\n"
+"Other values: the date is calculated for every year."
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model_terms:ir.ui.view,arch_db:calendar_public_holiday.view_calendar_public_holiday_template_form
+msgid "Generate Holidays"
+msgstr ""
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__line_ids
@@ -144,9 +240,16 @@ msgid "Holiday Dates"
 msgstr "Días festivos"
 
 #. module: calendar_public_holiday
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__line_ids
+msgid "Holidays"
+msgstr ""
+
+#. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__id
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__id
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__id
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__id
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__id
 #, fuzzy
 msgid "ID"
 msgstr "ID"
@@ -155,6 +258,8 @@ msgstr "ID"
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__write_uid
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__write_uid
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__write_uid
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__write_uid
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__write_uid
 #, fuzzy
 msgid "Last Updated by"
 msgstr "Última actualización por"
@@ -163,6 +268,8 @@ msgstr "Última actualización por"
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday__write_date
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__write_date
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__write_date
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__write_date
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__write_date
 #, fuzzy
 msgid "Last Updated on"
 msgstr "Última actualización o"
@@ -175,6 +282,8 @@ msgstr "Reunión"
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__name
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__name
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__name
 #, fuzzy
 msgid "Name"
 msgstr "Nome"
@@ -198,22 +307,69 @@ msgstr ""
 "manualmente."
 
 #. module: calendar_public_holiday
+#: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_template_line__day_offset
+msgid ""
+"Number of days added to (or subtracted from, when negative) the calculated "
+"date."
+msgstr ""
+
+#. module: calendar_public_holiday
 #: model_terms:ir.ui.view,arch_db:calendar_public_holiday.calendar_public_holiday_next_year_view
 #, fuzzy
 msgid "Optional"
 msgstr "Opcional"
 
 #. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template.py:0
+msgid "Please set the year to generate the holidays for."
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.actions.act_window,name:calendar_public_holiday.open_calendar_public_holiday_template_view
+#: model:ir.ui.menu,name:calendar_public_holiday.menu_calendar_public_holiday_template_view
+msgid "Public Holiday Templates"
+msgstr ""
+
+#. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template.py:0
 #: model:ir.actions.act_window,name:calendar_public_holiday.open_calendar_public_holiday_view
 #: model:ir.ui.menu,name:calendar_public_holiday.menu_calendar_public_holiday
 #: model:ir.ui.menu,name:calendar_public_holiday.menu_calendar_public_holiday_view
 #: model_terms:ir.ui.view,arch_db:calendar_public_holiday.view_calendar_public_holiday_form
+#: model_terms:ir.ui.view,arch_db:calendar_public_holiday.view_calendar_public_holiday_template_form
 #, fuzzy
 msgid "Public Holidays"
 msgstr "Días festivos"
 
 #. module: calendar_public_holiday
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__python_code
+msgid "Python Code"
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_template_line__python_code
+msgid ""
+"Python code calculating the date of the holiday, which must be assigned to "
+"the variable 'result'. Available variables:\n"
+"- year: the year the holiday is generated for\n"
+"- datetime: the datetime module\n"
+"- relativedelta: the dateutil.relativedelta module\n"
+"- easter(year): Easter Sunday of the given year\n"
+"Example: result = datetime.date(year, 11, 22) + "
+"relativedelta.relativedelta(weekday=relativedelta.WE(-1))"
+msgstr ""
+
+#. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template_line.py:0
+msgid "Python code is required for the holiday %s."
+msgstr ""
+
+#. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__state_ids
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__state_ids
 #, fuzzy
 msgid "Related States"
 msgstr "Provincia relacionada"
@@ -233,24 +389,72 @@ msgstr ""
 "e 2015, só se terán en conta os modelos de 2015)."
 
 #. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template.py:0
+msgid "Some holidays were skipped"
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_line__template_id
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template_line__template_id
+msgid "Template"
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_line__template_id
+msgid ""
+"Template which created this holiday. Generating the template again replaces "
+"only the holidays it created."
+msgstr ""
+
+#. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__public_holiday_ids
 #, fuzzy
 msgid "Templates"
 msgstr "Modelos"
 
 #. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template_line.py:0
+msgid "The 29th of February cannot be used as fixed holiday (%s)."
+msgstr ""
+
+#. module: calendar_public_holiday
 #: model_terms:ir.ui.view,arch_db:calendar_public_holiday.calendar_public_holiday_next_year_view
 #, fuzzy
 msgid ""
 "The below optional fields are here only to handle\n"
-"                            special situations like \"2011 was a special year with\n"
+"                            special situations like \"2011 was a special "
+"year with\n"
 "                            an additional public holiday for the 150th\n"
-"                            anniversary of the Italian unification, so you want to\n"
+"                            anniversary of the Italian unification, so you "
+"want to\n"
 "                            replicate the 2010 Italian holidays to 2012.\""
 msgstr ""
 "Os seguintes campos opcionais úsanse para tratar casos especiais, por "
 "exemplo en 2011 houbo un festivo extra en Italia pola celebración do 150 "
 "aniversario da unificación, polo que o que se quere é replicar de 2010 a 2012"
+
+#. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template.py:0
+msgid ""
+"The following holidays were not created because another holiday already "
+"exists on the same date: %s"
+msgstr ""
+
+#. module: calendar_public_holiday
+#. odoo-python
+#: code:addons/calendar_public_holiday/models/calendar_public_holiday_template_line.py:0
+msgid ""
+"The python code of the holiday %(name)s must assign a date to 'result', got %"
+"(result)r."
+msgstr ""
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_template_line__date
+msgid "The year is ignored."
+msgstr ""
 
 #. module: calendar_public_holiday
 #: model_terms:ir.ui.view,arch_db:calendar_public_holiday.calendar_public_holiday_next_year_view
@@ -264,8 +468,8 @@ msgid ""
 "                        only the templates from 2015 will be taken into\n"
 "                        account)."
 msgstr ""
-"Use este asistente para crear días festivos a partir dos xa existentes.<br/>"
-"\n"
+"Use este asistente para crear días festivos a partir dos xa existentes.<br/"
+">\n"
 "                        Só se terán en conta os últimos modelos de cada "
 "país\n"
 "                        (se selecciona modelos de 2012 e 2015 do mesmo "
@@ -274,9 +478,17 @@ msgstr ""
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_next_year__year
+#: model:ir.model.fields,field_description:calendar_public_holiday.field_calendar_public_holiday_template__generate_year
 #, fuzzy
 msgid "Year"
 msgstr "Ano"
+
+#. module: calendar_public_holiday
+#: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_template__generate_year
+msgid ""
+"Year for which the public holidays are generated. It is reset after "
+"generating."
+msgstr ""
 
 #. module: calendar_public_holiday
 #: model:ir.model.fields,help:calendar_public_holiday.field_calendar_public_holiday_next_year__year
@@ -306,3 +518,8 @@ msgid ""
 msgstr ""
 "Non pode usar como modelo os días festivos dun ano que inclúa días festivos "
 "o 29 de febreiro (2016, 2020...), seleccione un modelo doutro ano."
+
+#. module: calendar_public_holiday
+#: model_terms:ir.ui.view,arch_db:calendar_public_holiday.view_calendar_public_holiday_template_form
+msgid "e.g. name of the country, Company Days Off"
+msgstr ""
