@@ -28,6 +28,15 @@ class CalendarHolidaysPublicLine(models.Model):
         "state_id",
         "Related States",
     )
+    template_id = fields.Many2one(
+        "calendar.public.holiday.template",
+        "Template",
+        readonly=True,
+        ondelete="set null",
+        index="btree_not_null",
+        help="Template which created this holiday. Generating the template "
+        "again replaces only the holidays it created.",
+    )
     meeting_id = fields.Many2one(
         "calendar.event",
         string="Meeting",
