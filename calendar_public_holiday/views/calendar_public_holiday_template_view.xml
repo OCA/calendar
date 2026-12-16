@@ -34,7 +34,10 @@
                     />
                     <group name="group_main">
                         <group name="group_main_left">
-                            <field name="name" />
+                            <field
+                                name="name"
+                                placeholder="e.g. name of the country, Company Days Off"
+                            />
                             <field name="country_id" />
                             <field name="active" invisible="1" />
                         </group>
