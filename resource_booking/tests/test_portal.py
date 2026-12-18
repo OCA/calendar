@@ -261,6 +261,40 @@ class PortalCase(HttpCase):
         portal_page = self._url_xml(portal_url)
         self.assertTrue(portal_page.cssselect(".oe_login_form"))
 
+    def test_portal_refused_slot_is_not_saved(self):
+        """A refused slot must leave the booking as it was."""
+        # Set RBT to have only 1 combination available: the one for Mondays
+        self.rbt.combination_rel_ids[1:].unlink()
+        booking, other_booking = self.env["resource.booking"].create(
+            [
+                {"partner_ids": [(4, partner.id)], "type_id": self.rbt.id}
+                for partner in (self.user_portal.partner_id, self.partner)
+            ]
+        )
+        page = self._url_xml(booking.get_portal_url(suffix="/schedule/2021/3"))
+        slot = datetime(2021, 3, 1, 10).timestamp()
+        form = page.cssselect("form#modal-confirm-%d" % slot)[0]
+        data = {
+            element.get("name"): element.get("value")
+            for element in form.cssselect("input")
+        }
+        # Somebody else takes the slot in the meantime
+        other_booking.start = "2021-03-01 10:00:00"
+        page = self._url_xml(form.get("action"), data)
+        self.assertTrue(
+            page.cssselect(
+                ".alert-danger:contains('The chosen schedule is no longer available.')"
+            )
+        )
+        booking.invalidate_recordset()
+        self.assertEqual(booking.state, "pending")
+        self.assertFalse(booking.start)
+        self.assertFalse(booking.stop)
+        self.assertFalse(booking.meeting_id)
+        # The booking can still be modified in the backend
+        booking.description = "Call the customer to find another date"
+        self.assertFalse(booking.meeting_id)
+
     def test_portal_home_no_resource_booking_access(self):
         """Internal users without resource_booking permissions can still view /my.
 
