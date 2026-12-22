@@ -220,6 +220,22 @@ class TestCalendarPublicHolidayTemplate(BaseCommon):
             self._get_dates(public_holiday)["Good Friday"], date(2026, 4, 3)
         )
 
+    def test_next_year_wizard(self):
+        public_holiday = self.template.create_public_holidays(2026)
+        public_holiday.line_ids = [
+            (0, 0, {"name": "Manual Holiday", "date": "2026-06-01"})
+        ]
+        wizard = self.env["calendar.public.holiday.next.year"].create(
+            {"public_holiday_ids": [(6, 0, public_holiday.ids)]}
+        )
+        wizard.create_public_holidays()
+        public_holiday = self.holiday_model.search(
+            [("year", "=", 2027), ("country_id", "=", self.country.id)]
+        )
+        dates = self._get_dates(public_holiday)
+        self.assertEqual(dates["Good Friday"], date(2027, 3, 26))
+        self.assertEqual(dates["Manual Holiday"], date(2027, 6, 1))
+
     def test_calculated(self):
         self.template.line_ids = [
             (

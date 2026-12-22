@@ -53,7 +53,9 @@ class CalendarPublicHolidayNextYear(models.TransientModel):
             new_ph_vals = {"year": new_year}
             new_ph = last_ph.copy(new_ph_vals)
             new_ph_ids.append(new_ph.id)
-            for last_ph_line in last_ph.line_ids:
+            for last_ph_line in last_ph.line_ids.filtered(
+                lambda line: not line.template_id
+            ):
                 feb_29 = last_ph_line.date.month == 2 and last_ph_line.date.day == 29
                 if feb_29:
                     # Handling this rare case would mean quite a lot of
@@ -71,6 +73,8 @@ class CalendarPublicHolidayNextYear(models.TransientModel):
                 new_date = last_ph_line.date.replace(year=new_year)
                 new_ph_line_vals = {"date": new_date, "public_holiday_id": new_ph.id}
                 last_ph_line.copy(new_ph_line_vals)
+            for template in last_ph.line_ids.template_id:
+                template._generate_public_holidays(new_year)
         domain = [["id", "in", new_ph_ids]]
         action = {
             "type": "ir.actions.act_window",
