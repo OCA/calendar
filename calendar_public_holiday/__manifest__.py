@@ -26,7 +26,6 @@
         "security/ir.model.access.csv",
         "views/calendar_public_holiday_view.xml",
         "views/calendar_public_holiday_template_view.xml",
-        "wizards/calendar_public_holiday_next_year_wizard.xml",
     ],
     "pre_init_hook": "pre_init_hook",
 }
