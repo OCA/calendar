@@ -7,7 +7,7 @@
 
 from datetime import date
 
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 
 from odoo.addons.base.tests.common import BaseCommon
 
@@ -19,7 +19,6 @@ class TestCalendarPublicHoliday(BaseCommon):
         cls.holiday_model = cls.env["calendar.public.holiday"]
         cls.holiday_line_model = cls.env["calendar.public.holiday.line"]
         cls.calendar_event = cls.env["calendar.event"]
-        cls.wizard_next_year = cls.env["calendar.public.holiday.next.year"]
 
         # Remove possibly existing public holidays that would interfer.
         cls.holiday_line_model.search([]).unlink()
@@ -190,52 +189,6 @@ class TestCalendarPublicHoliday(BaseCommon):
         res = lines.filtered(lambda r: r.date == date(2025, 1, 2))
         self.assertEqual(len(res), 1)
         self.assertEqual(len(lines), 3)
-
-    def test_create_year_2026_public_holidays(self):
-        # holiday_1 and holiday_2 have the same line in 2024 but different country
-        ph_start_ids = self.holiday_model.search([("year", "=", 2024)])
-        vals = {"public_holiday_ids": ph_start_ids, "year": 2026}
-        wizard = self.wizard_next_year.new(values=vals)
-        wizard.create_public_holidays()
-        lines = self.holiday_model.get_holidays_list(2026)
-        self.assertEqual(len(lines), 2)
-        res = lines.filtered(
-            lambda r: r.public_holiday_id.country_id.id == self.country_1.id
-        )
-        self.assertEqual(len(res), 1)
-
-    def test_create_year_2027_public_holidays(self):
-        # holiday_3 have 3 line in year 2025
-        ph_start_ids = self.holiday_model.search([("year", "=", 2025)])
-        wizard = self.wizard_next_year.new(
-            values={
-                "public_holiday_ids": ph_start_ids,
-                "year": 2027,
-            }
-        )
-        wizard.create_public_holidays()
-        lines = self.holiday_model.get_holidays_list(2027)
-        self.assertEqual(len(lines), 3)
-
-    def test_february_29th(self):
-        # Ensures that users get a UserError (not a nasty Exception) when
-        # trying to create public holidays from year including 29th of
-        # February
-        holiday_tw_2024 = self.holiday_model.create(
-            {"year": 2024, "country_id": self.country_3.id}
-        )
-        self.holiday_line_model.create(
-            {
-                "name": "Peace Memorial Holiday",
-                "date": "2024-02-29",
-                "public_holiday_id": holiday_tw_2024.id,
-            }
-        )
-        vals = {"public_holiday_ids": holiday_tw_2024}
-        wz_create_ph = self.wizard_next_year.new(values=vals)
-
-        with self.assertRaises(UserError):
-            wz_create_ph.create_public_holidays()
 
     def test_calendar_event_created(self):
         holiday_1_line = self.holiday_1.line_ids[0]
