@@ -18,7 +18,7 @@ class CalendarPublicHolidayTemplate(models.Model):
         "created.",
     )
     active = fields.Boolean(default=True)
-    country_id = fields.Many2one("res.country", "Country")
+    country_id = fields.Many2one("res.country")
     line_ids = fields.One2many(
         "calendar.public.holiday.template.line",
         "template_id",

@@ -30,7 +30,6 @@ class CalendarHolidaysPublicLine(models.Model):
     )
     template_id = fields.Many2one(
         "calendar.public.holiday.template",
-        "Template",
         readonly=True,
         ondelete="set null",
         index="btree_not_null",
