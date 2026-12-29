@@ -41,6 +41,7 @@
                             domain="[('country_id', '=', parent.country_id)]"
                         />
                         <field name="variable_date" />
+                        <field name="template_id" optional="hide" />
                     </list>
                 </field>
             </form>
