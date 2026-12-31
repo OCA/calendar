@@ -144,7 +144,10 @@ class CustomerPortal(portal.CustomerPortal):
         when_tz_aware = isoparse(when)
         when_naive = datetime.utcfromtimestamp(when_tz_aware.timestamp())
         try:
-            booking_sudo.start = when_naive
+            # The error is handled below, so the transaction gets committed.
+            # Roll back here to avoid saving the refused date.
+            with request.env.cr.savepoint():
+                booking_sudo.start = when_naive
         except ValidationError as error:
             url = booking_sudo.get_portal_url(
                 suffix=f"/schedule/{when_tz_aware:%Y/%m}",
